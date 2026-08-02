@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#153B35">
+<title>تحدي ٣٦٥</title>
+<link rel="manifest" href="manifest365.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons365/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons365/icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons365/icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons365/icon-152.png">
+<meta name="apple-mobile-web-app-title" content="تحدي ٣٦٥">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F1E4;
+    --card:#FFFFFF;
+    --ink:#1D2A28;
+    --muted:#8A8070;
+    --line:#E7DCC4;
+    --primary:#153B35;
+    --primary-light:#2C6E63;
+    --accent:#C17A3D;
+    --accent-2:#A85A47;
+    --success:#3F8F6A;
+    --track:#EFE7D3;
+    --shadow: 0 6px 18px rgba(21,59,53,0.10);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Tajawal',sans-serif;
+    min-height:100vh;
+    padding-bottom:78px;
+    overscroll-behavior-y: none;
+  }
+  h1,h2,h3,.num-font{font-family:'Cairo',sans-serif;}
+  .app{max-width:520px;margin:0 auto;position:relative;}
+
+  /* ===== Header ===== */
+  header.top{
+    background:linear-gradient(155deg,var(--primary) 0%, #0F2B27 100%);
+    color:#F6F1E4;
+    padding:22px 20px 26px;
+    border-radius:0 0 28px 28px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  header.top::after{
+    content:"";
+    position:absolute; inset:0;
+    background: radial-gradient(circle at 85% -10%, rgba(193,122,61,0.35), transparent 55%);
+    pointer-events:none;
+  }
+  .top-row{display:flex; justify-content:space-between; align-items:flex-start; position:relative; z-index:1;}
+  .top-title{font-size:14px; opacity:.75; margin:0 0 4px;}
+  .day-count{font-size:34px; font-weight:800; margin:0; line-height:1;}
+  .day-count small{font-size:15px; font-weight:500; opacity:.75; margin-inline-start:6px;}
+  .streak-pill{
+    display:flex; align-items:center; gap:6px;
+    background:rgba(246,241,228,0.12);
+    border:1px solid rgba(246,241,228,0.22);
+    padding:8px 12px; border-radius:999px;
+    font-size:14px; font-weight:700; white-space:nowrap;
+  }
+  .progress-outer{
+    margin-top:18px; position:relative; z-index:1;
+    background:rgba(246,241,228,0.15);
+    border-radius:999px; height:10px; overflow:hidden;
+  }
+  .progress-inner{
+    height:100%; border-radius:999px;
+    background:linear-gradient(90deg, var(--accent), #E0A05C);
+    transition:width .4s ease;
+  }
+  .progress-label{font-size:12px; opacity:.8; margin-top:8px; position:relative; z-index:1;}
+
+  /* ===== Tabs content ===== */
+  main{padding:16px 16px 8px;}
+  .section-title{font-size:15px; font-weight:700; color:var(--primary); margin:18px 4px 10px; display:flex; align-items:center; gap:8px;}
+  .section-title .muted-count{font-weight:500; color:var(--muted); font-size:13px;}
+
+  .card{
+    background:var(--card); border-radius:18px; padding:16px;
+    box-shadow:var(--shadow); margin-bottom:12px; border:1px solid var(--line);
+  }
+
+  /* task card */
+  .task{display:flex; align-items:center; gap:12px; padding:6px 2px;}
+  .task + .task{border-top:1px dashed var(--line); padding-top:14px; margin-top:8px;}
+  .task-icon{
+    width:42px; height:42px; border-radius:12px; flex:none;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--track); color:var(--primary); font-size:20px;
+  }
+  .task-icon.done{background:var(--success); color:#fff;}
+  .task-body{flex:1; min-width:0;}
+  .task-name{font-weight:700; font-size:15px;}
+  .task-sub{font-size:12px; color:var(--muted); margin-top:2px;}
+  .task-bar{height:6px; background:var(--track); border-radius:999px; margin-top:8px; overflow:hidden;}
+  .task-bar-inner{height:100%; background:var(--primary-light); border-radius:999px; transition:width .3s;}
+
+  .counter-ctrl{display:flex; align-items:center; gap:8px; flex:none;}
+  .counter-ctrl button{
+    width:34px; height:34px; border-radius:10px; border:none;
+    background:var(--track); color:var(--primary); font-size:18px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .counter-ctrl button:active{background:var(--primary-light); color:#fff;}
+  .counter-val{min-width:26px; text-align:center; font-weight:800; font-family:'Cairo',sans-serif;}
+
+  .check-toggle{
+    width:44px; height:44px; border-radius:12px; border:2px solid var(--line);
+    background:transparent; flex:none; cursor:pointer; font-size:20px;
+    display:flex; align-items:center; justify-content:center; color:transparent;
+  }
+  .check-toggle.on{background:var(--success); border-color:var(--success); color:#fff;}
+
+  /* ===== Grid (المسيرة) ===== */
+  .month-block{margin-bottom:16px;}
+  .month-label{font-size:13px; font-weight:700; color:var(--primary); margin-bottom:6px;}
+  .day-grid{display:grid; grid-template-columns:repeat(10,1fr); gap:5px;}
+  .day-cell{
+    aspect-ratio:1; border-radius:6px; background:var(--track);
+    display:flex; align-items:center; justify-content:center;
+    font-size:9px; color:var(--muted); cursor:pointer; position:relative;
+    border:1px solid transparent;
+  }
+  .day-cell.future{opacity:.55;}
+  .day-cell.today{border-color:var(--accent); box-shadow:0 0 0 2px rgba(193,122,61,.25);}
+
+  /* ===== Stats ===== */
+  .stat-row{display:flex; gap:10px;}
+  .stat-box{flex:1; background:var(--card); border-radius:16px; padding:14px; text-align:center; box-shadow:var(--shadow); border:1px solid var(--line);}
+  .stat-box .n{font-size:22px; font-weight:800; color:var(--primary); font-family:'Cairo',sans-serif;}
+  .stat-box .l{font-size:11px; color:var(--muted); margin-top:2px;}
+  .bar-row{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+  .bar-row .name{width:96px; font-size:13px; font-weight:600; flex:none;}
+  .bar-track{flex:1; height:10px; background:var(--track); border-radius:999px; overflow:hidden;}
+  .bar-fill{height:100%; background:var(--primary-light); border-radius:999px;}
+  .bar-row .pct{width:40px; text-align:left; font-size:12px; color:var(--muted); font-family:'Cairo',sans-serif;}
+
+  /* ===== Qada (قضاء الصلوات) ===== */
+  .qada-summary{
+    display:flex; align-items:center; gap:16px;
+    background:linear-gradient(155deg,var(--primary) 0%, #0F2B27 100%); color:#F6F1E4;
+    border-radius:20px; padding:20px; margin-bottom:16px; box-shadow:var(--shadow);
+    position:relative; overflow:hidden;
+  }
+  .qada-summary::after{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(circle at 90% 110%, rgba(193,122,61,0.30), transparent 55%);
+    pointer-events:none;
+  }
+  .qada-ring-wrap{position:relative; width:104px; height:104px; flex:none; z-index:1;}
+  .qada-ring{width:100%; height:100%; transform:rotate(-90deg);}
+  .qada-ring-bg{fill:none; stroke:rgba(246,241,228,0.18); stroke-width:10;}
+  .qada-ring-fg{fill:none; stroke:var(--accent); stroke-width:10; stroke-linecap:round; stroke-dasharray:326.7; stroke-dashoffset:326.7; transition:stroke-dashoffset .6s ease;}
+  .qada-ring-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+  .qada-ring-pct{font-size:22px; font-weight:800; font-family:'Cairo',sans-serif; line-height:1;}
+  .qada-ring-tag{font-size:10px; opacity:.75; margin-top:4px;}
+  .qada-summary-text{position:relative; z-index:1; flex:1; min-width:0;}
+  .qada-summary-done{font-size:30px; font-weight:800; font-family:'Cairo',sans-serif; line-height:1;}
+  .qada-summary-label{font-size:12.5px; opacity:.85; margin-top:6px;}
+  .qada-summary-remaining{font-size:13px; font-weight:700; color:#F0C596; margin-top:10px;}
+
+  .qada-card{background:var(--card); border-radius:18px; padding:16px; box-shadow:var(--shadow); border:1px solid var(--line); margin-bottom:12px;}
+  .qada-card-top{display:flex; align-items:center; gap:12px;}
+  .qada-icon-circle{width:46px; height:46px; border-radius:14px; flex:none; display:flex; align-items:center; justify-content:center; font-size:21px;}
+  .qada-icon-0{background:#FDEFD9;} .qada-icon-1{background:#E4EEE8;} .qada-icon-2{background:#FCE7DD;}
+  .qada-icon-3{background:#EDE3F0;} .qada-icon-4{background:#DCE7F0;}
+  .qada-card-info{flex:1; min-width:0;}
+  .qada-card-name{font-weight:800; font-size:15.5px; color:var(--ink);}
+  .qada-card-sub{font-size:12px; color:var(--muted); margin-top:2px;}
+  .qada-card-sub b{color:var(--primary); font-family:'Cairo',sans-serif; font-weight:800;}
+  .qada-edit-toggle{flex:none; width:36px; height:36px; border-radius:10px; border:none; background:var(--track); color:var(--primary); font-size:15px; cursor:pointer;}
+  .qada-edit-toggle.active{background:var(--primary-light); color:#fff;}
+  .qada-card-bar{height:8px; background:var(--track); border-radius:999px; margin-top:14px; overflow:hidden;}
+  .qada-card-bar-inner{height:100%; border-radius:999px; transition:width .3s; background:var(--primary-light);}
+  .qada-card-actions{display:flex; align-items:center; gap:8px; margin-top:14px;}
+  .qada-btn{flex:1; height:42px; border-radius:12px; border:none; background:var(--track); color:var(--primary); font-weight:800; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .qada-btn:active{background:var(--primary-light); color:#fff;}
+  .qada-btn.minus{flex:0 0 48px;}
+  .qada-card-count{min-width:60px; text-align:center; font-weight:800; font-family:'Cairo',sans-serif; font-size:17px; color:var(--ink); flex:none;}
+  .qada-edit-panel{display:none; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line); align-items:center; gap:8px;}
+  .qada-edit-panel.show{display:flex;}
+  .qada-edit-panel label{font-size:12px; color:var(--muted); white-space:nowrap;}
+  .qada-edit-panel input{flex:1; padding:9px 10px; border-radius:9px; border:1px solid var(--line); background:var(--bg); font-family:'Cairo',sans-serif; font-size:14px; color:var(--ink);}
+
+  /* ===== Health (الضغط والوزن) ===== */
+  .health-metric-row{display:flex; gap:10px; margin-bottom:12px;}
+  .health-metric-box{flex:1; background:var(--card); border-radius:16px; padding:14px; box-shadow:var(--shadow); border:1px solid var(--line);}
+  .health-metric-box .hm-label{font-size:12px; color:var(--muted); font-weight:700;}
+  .health-metric-box .hm-val{font-size:24px; font-weight:800; font-family:'Cairo',sans-serif; color:var(--primary); margin-top:4px;}
+  .health-metric-box .hm-sub{font-size:11px; color:var(--muted); margin-top:2px;}
+  .health-metric-box .hm-badge{display:inline-block; margin-top:6px; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700;}
+  .badge-normal{background:#DEF0E5; color:var(--success);}
+  .badge-elevated{background:#FBEFD9; color:var(--accent);}
+  .badge-high{background:#F7DFD6; color:var(--accent-2);}
+  .health-form{display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end;}
+  .health-form .fld{flex:1; min-width:82px;}
+  .health-form .fld label{display:block; font-size:11px; color:var(--muted); margin-bottom:4px; font-weight:700;}
+  .health-form .fld input{width:100%; padding:9px 10px; border-radius:10px; border:1px solid var(--line); background:var(--bg); font-family:'Cairo',sans-serif; font-size:14px; color:var(--ink);}
+  .health-form button{flex:none; height:38px; padding:0 16px; border-radius:10px; border:none; background:var(--primary); color:#fff; font-weight:700; font-size:13px; cursor:pointer;}
+  .health-chart-wrap{margin-top:4px;}
+  .health-log-row{display:flex; align-items:center; justify-content:space-between; padding:9px 2px; font-size:13px;}
+  .health-log-row + .health-log-row{border-top:1px dashed var(--line);}
+  .health-log-date{color:var(--muted); font-size:12px;}
+  .health-log-val{font-weight:700; font-family:'Cairo',sans-serif;}
+  .health-log-del{background:none; border:none; color:var(--accent-2); font-size:15px; cursor:pointer; padding:2px 6px;}
+  .health-empty{font-size:12px; color:var(--muted); text-align:center; padding:10px 0;}
+
+  /* ===== Settings ===== */
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:13px; font-weight:700; margin-bottom:6px; color:var(--primary);}
+  .field input[type=text], .field input[type=number], .field input[type=date], .field input[type=time], .field select{
+    width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line);
+    background:var(--bg); font-family:'Tajawal',sans-serif; font-size:14px; color:var(--ink);
+  }
+  .task-edit-row{display:flex; gap:8px; align-items:center; background:var(--bg); border-radius:12px; padding:10px; margin-bottom:8px;}
+  .task-edit-row input[type=text]{flex:1;}
+  .task-edit-row select{width:90px;}
+  .task-edit-row input[type=number]{width:64px;}
+  .task-move{display:flex; flex-direction:column; gap:4px; flex:none;}
+  .task-move button{width:26px; height:22px; border-radius:6px; border:none; background:var(--track); color:var(--primary); font-size:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; line-height:1;}
+  .task-move button:disabled{opacity:.25; cursor:default;}
+  .task-move button:active:not(:disabled){background:var(--primary-light); color:#fff;}
+  .icon-btn{width:34px; height:34px; border-radius:9px; border:none; background:var(--track); color:var(--accent-2); font-size:16px; cursor:pointer; flex:none;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    padding:11px 16px; border-radius:12px; border:none; font-weight:700; font-size:14px;
+    font-family:'Tajawal',sans-serif; cursor:pointer; width:100%;
+  }
+  .btn-primary{background:var(--primary); color:#fff;}
+  .btn-ghost{background:var(--track); color:var(--primary);}
+  .btn-danger{background:#F4E3DE; color:var(--accent-2);}
+  .rem-row{display:flex; align-items:center; gap:10px; background:var(--bg); border-radius:12px; padding:10px; margin-bottom:8px;}
+  .rem-row input[type=time]{flex:1;}
+  .switch{position:relative; width:42px; height:24px; flex:none;}
+  .switch input{display:none;}
+  .slider{position:absolute; inset:0; background:var(--track); border-radius:999px; transition:.2s; cursor:pointer;}
+  .slider::before{content:""; position:absolute; width:18px; height:18px; border-radius:50%; background:#fff; top:3px; left:3px; transition:.2s;}
+  .switch input:checked + .slider{background:var(--success);}
+  .switch input:checked + .slider::before{transform:translateX(-18px);}
+  .note{font-size:12px; color:var(--muted); line-height:1.7; background:var(--bg); border-radius:12px; padding:12px; border:1px dashed var(--line);}
+
+  /* ===== Bottom Nav ===== */
+  nav.bottom{
+    position:fixed; bottom:0; left:0; right:0; z-index:20;
+    max-width:520px; margin:0 auto;
+    background:var(--card); border-top:1px solid var(--line);
+    display:flex; padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+    box-shadow:0 -4px 16px rgba(21,59,53,0.08);
+  }
+  nav.bottom button{
+    flex:1; background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding:6px 2px; color:var(--muted); font-family:'Tajawal',sans-serif; font-size:11px; cursor:pointer; font-weight:600;
+  }
+  nav.bottom button.active{color:var(--primary);}
+  nav.bottom button .ic{font-size:19px;}
+
+  .tab{display:none;}
+  .tab.active{display:block;}
+
+  /* modal */
+  .overlay{position:fixed; inset:0; background:rgba(21,42,40,.5); display:none; align-items:flex-end; justify-content:center; z-index:50;}
+  .overlay.show{display:flex;}
+  .sheet{background:var(--bg); width:100%; max-width:520px; border-radius:22px 22px 0 0; padding:18px 18px calc(20px + env(safe-area-inset-bottom)); max-height:82vh; overflow-y:auto;}
+  .sheet-handle{width:40px; height:4px; background:var(--line); border-radius:99px; margin:0 auto 14px;}
+  .sheet h3{margin:0 0 12px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <p class="top-title">تحدي ٣٦٥ يوم</p>
+        <p class="day-count" id="dayCountText">اليوم ١ <small>من ٣٦٥</small></p>
+      </div>
+      <div class="streak-pill">🔥 <span id="streakVal">٠</span> يوم متتالي</div>
+    </div>
+    <div class="progress-outer"><div class="progress-inner" id="todayProgressBar" style="width:0%"></div></div>
+    <div class="progress-label" id="todayProgressLabel">٠٪ من مهام اليوم</div>
+    <div class="progress-label" id="headerSyncBadge" style="margin-top:2px;"></div>
+  </header>
+
+  <main>
+
+    <!-- ===== TODAY TAB ===== -->
+    <section class="tab active" id="tab-today">
+      <div class="section-title">مهام اليوم <span class="muted-count" id="todayDateLabel"></span></div>
+      <div class="card" id="taskListToday"></div>
+      <div class="note" id="dayNavNote" style="margin-top:6px;"></div>
+    </section>
+
+    <!-- ===== QADA TAB (قضاء الصلوات الفائتة) ===== -->
+    <section class="tab" id="tab-qada">
+      <div class="section-title">قضاء الصلوات الفائتة</div>
+
+      <div class="qada-summary">
+        <div class="qada-ring-wrap">
+          <svg viewBox="0 0 120 120" class="qada-ring">
+            <circle cx="60" cy="60" r="52" class="qada-ring-bg"/>
+            <circle cx="60" cy="60" r="52" class="qada-ring-fg" id="qadaRingFg"/>
+          </svg>
+          <div class="qada-ring-center">
+            <div class="qada-ring-pct" id="qadaSummaryPct">٠٪</div>
+            <div class="qada-ring-tag">مُنجز</div>
+          </div>
+        </div>
+        <div class="qada-summary-text">
+          <div class="qada-summary-done"><span id="qadaSummaryDone">٠</span></div>
+          <div class="qada-summary-label" id="qadaSummaryLabel">صلاة مقضية من إجمالي ٠</div>
+          <div class="qada-summary-remaining" id="qadaSummaryRemaining"></div>
+        </div>
+      </div>
+
+      <div id="qadaListCard"></div>
+
+      <div class="note">
+        هذا القسم مستقل عن مهام تحدي الـ٣٦٥ يوم — العداد هنا تراكمي ولا يُصفَّر يومياً. كل ما تقضي صلاة اضغط «+١»، وتقدر تضغط «✎» لتعديل عدد الصلوات المطلوب قضاؤها لكل نوع. كل شي يُحفظ ويتزامن تلقائياً.
+      </div>
+    </section>
+
+    <!-- ===== JOURNEY / GRID TAB ===== -->
+    <section class="tab" id="tab-grid">
+      <div class="section-title">مسيرة ال ٣٦٥ يوم</div>
+      <div class="card" style="padding:14px;">
+        <div id="monthsWrap"></div>
+        <div class="note" style="margin-top:10px; display:flex; gap:10px; align-items:center; justify-content:center;">
+          <span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--track)"></span> لم يبدأ
+          <span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--primary-light)"></span> جزئي
+          <span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--primary)"></span> مكتمل
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATS TAB ===== -->
+    <section class="tab" id="tab-stats">
+      <div class="section-title">الإحصائيات</div>
+
+      <div class="card" style="padding:14px;">
+        <div style="font-weight:700; margin-bottom:10px;">الفترة</div>
+        <div style="display:flex; gap:8px;">
+          <div class="field" style="flex:1; margin-bottom:0;">
+            <label>السنة</label>
+            <select id="statsYearSelect"></select>
+          </div>
+          <div class="field" style="flex:1; margin-bottom:0;">
+            <label>الشهر</label>
+            <select id="statsMonthSelect"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-row" style="margin-bottom:12px;">
+        <div class="stat-box"><div class="n" id="statStreak">٠</div><div class="l">سلسلة حالية</div></div>
+        <div class="stat-box"><div class="n" id="statBest">٠</div><div class="l">أطول سلسلة</div></div>
+        <div class="stat-box"><div class="n" id="statAvg">٪٠</div><div class="l">معدل الإنجاز</div></div>
+      </div>
+
+      <div class="card" id="statBreakdownCard" style="display:none;">
+        <div style="font-weight:700; margin-bottom:12px;" id="statBreakdownTitle">التوزيع</div>
+        <div id="statBreakdownBars"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:12px; display:flex; justify-content:space-between;"><span>معدل كل مهمة</span><span id="statBarsPeriodLabel" style="font-weight:500; color:var(--muted); font-size:13px;"></span></div>
+        <div id="statBars"></div>
+      </div>
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:12px; display:flex; justify-content:space-between;"><span>الأرقام التراكمية</span><span id="statTotalsPeriodLabel" style="font-weight:500; color:var(--muted); font-size:13px;"></span></div>
+        <div id="statTotals" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </section>
+
+    <!-- ===== HEALTH TAB (ضغط الدم والوزن) ===== -->
+    <section class="tab" id="tab-health">
+      <div class="section-title">متابعة الصحة</div>
+
+      <div class="health-metric-row">
+        <div class="health-metric-box">
+          <div class="hm-label">آخر وزن</div>
+          <div class="hm-val" id="healthWeightVal">—</div>
+          <div class="hm-sub" id="healthWeightSub"></div>
+        </div>
+        <div class="health-metric-box">
+          <div class="hm-label">آخر ضغط</div>
+          <div class="hm-val" id="healthBpVal">—</div>
+          <div id="healthBpBadge"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:10px;">تسجيل الوزن</div>
+        <div class="health-form">
+          <div class="fld"><label>التاريخ</label><input type="date" id="weightDateInput"></div>
+          <div class="fld"><label>الوزن (كغم)</label><input type="number" step="0.1" min="0" id="weightValInput" placeholder="مثال: 78.5"></div>
+          <button id="addWeightBtn">إضافة</button>
+        </div>
+        <div class="health-chart-wrap" id="weightChartWrap"></div>
+        <div id="weightLogList" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:10px;">تسجيل ضغط الدم</div>
+        <div class="health-form">
+          <div class="fld"><label>التاريخ</label><input type="date" id="bpDateInput"></div>
+          <div class="fld"><label>الانقباضي (SYS)</label><input type="number" min="0" id="bpSysInput" placeholder="120"></div>
+          <div class="fld"><label>الانبساطي (DIA)</label><input type="number" min="0" id="bpDiaInput" placeholder="80"></div>
+          <div class="fld"><label>النبض (اختياري)</label><input type="number" min="0" id="bpPulseInput" placeholder="72"></div>
+          <button id="addBpBtn">إضافة</button>
+        </div>
+        <div class="health-chart-wrap" id="bpChartWrap"></div>
+        <div id="bpLogList" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="note">
+        هذا القسم مستقل تماماً عن تحدي الـ٣٦٥ يوم — كل قراءة بتنحفظ بتاريخها وتتراكم بسجل، وبتتزامن مع نفس نسخة Google Sheets تلقائياً. تصنيف ضغط الدم هنا للاسترشاد العام فقط وليس بديلاً عن استشارة طبية.
+      </div>
+    </section>
+
+    <!-- ===== SETTINGS TAB ===== -->
+    <section class="tab" id="tab-settings">
+      <div class="section-title">الإعدادات</div>
+
+      <div class="card">
+        <div class="field">
+          <label>تاريخ بداية التحدي</label>
+          <input type="date" id="startDateInput">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>نسبة الإنجاز التي تحافظ على السلسلة (٪)</label>
+          <input type="number" id="thresholdInput" min="10" max="100" step="5">
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:10px;">مهام التحدي</div>
+        <div id="taskEditList"></div>
+        <button class="btn btn-ghost" id="addTaskBtn" style="margin-top:6px;">+ إضافة مهمة</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:4px;">تذكيرات يومية</div>
+        <div class="note" style="margin-bottom:10px;">التذكيرات تعمل فقط عند فتح التطبيق في المتصفح (وليس بعد إغلاقه تماماً). فعّل الإشعارات أولاً.</div>
+        <button class="btn btn-ghost" id="notifPermBtn" style="margin-bottom:12px;">تفعيل إشعارات المتصفح</button>
+        <div id="remindersList"></div>
+        <button class="btn btn-ghost" id="addRemBtn">+ إضافة تذكير</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:4px;">مزامنة Google Sheets</div>
+        <div class="note" style="margin-bottom:10px;">الصق رابط تطبيق Apps Script (ينتهي بـ exec/) بعد نشره، حسب التعليمات المرفقة في ملف الإعداد. بمجرد ما تحط الرابط، كل تسجيل بتعمله بينحفظ بالشيت تلقائياً خلال ثوانٍ — وما بيضيع حتى لو انمسحت بيانات المتصفح.</div>
+        <div class="field">
+          <label>رابط الشيت (Web App URL)</label>
+          <input type="text" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/xxxxx/exec" dir="ltr" style="text-align:left;">
+        </div>
+        <button class="btn btn-primary" id="syncNowBtn">مزامنة الآن</button>
+        <div class="note" id="syncStatus" style="margin-top:10px;">لم تتم أي مزامنة بعد.</div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:10px;">النسخ الاحتياطي</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-ghost" id="exportBtn">تصدير البيانات</button>
+          <button class="btn btn-ghost" id="importBtn">استيراد</button>
+        </div>
+        <input type="file" id="importFile" accept="application/json" style="display:none;">
+      </div>
+
+      <div class="card">
+        <button class="btn btn-danger" id="resetBtn">تصفير كل البيانات</button>
+      </div>
+
+      <div class="note">
+        لتثبيت التطبيق كأيقونة على شاشة هاتفك: افتح هذا الملف في متصفح Chrome، ثم من قائمة المتصفح (⋮) اختر «إضافة إلى الشاشة الرئيسية». لعمله بشكل دائم بدون إنترنت، ارفع الملف على استضافة مثل GitHub Pages وافتحه من هناك مرة واحدة.
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<nav class="bottom">
+  <button class="navbtn active" data-tab="today"><span class="ic">📿</span>اليوم</button>
+  <button class="navbtn" data-tab="qada"><span class="ic">🕋</span>قضاء</button>
+  <button class="navbtn" data-tab="grid"><span class="ic">🗓️</span>المسيرة</button>
+  <button class="navbtn" data-tab="stats"><span class="ic">📊</span>الإحصائيات</button>
+  <button class="navbtn" data-tab="health"><span class="ic">❤️</span>الصحة</button>
+  <button class="navbtn" data-tab="settings"><span class="ic">⚙️</span>الإعدادات</button>
+</nav>
+
+<!-- Day detail sheet -->
+<div class="overlay" id="dayOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h3 id="dayOverlayTitle">تفاصيل اليوم</h3>
+    <div id="dayOverlayBody"></div>
+    <button class="btn btn-primary" id="dayOverlayClose" style="margin-top:10px;">إغلاق</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){ return String(n).replace(/[0-9]/g, d => AR_DIGITS[d]); }
+
+  const STORE_KEY = 'challenge365_v1';
+  const DEFAULT_TASKS = [
+    {id:'t1', name:'قضاء صلاة الفجر', type:'counter', target:10, unit:'مرة'},
+    {id:'t2', name:'قراءة كتاب', type:'counter', target:10, unit:'صفحة'},
+    {id:'t3', name:'رياضة', type:'counter', target:120, unit:'دقيقة'},
+    {id:'t4', name:'أكل صحي', type:'check', target:1, unit:''},
+    {id:'t5', name:'شرب الماء', type:'counter', target:8, unit:'كوب'},
+    {id:'t6', name:'دراسة ومناقشة', type:'check', target:1, unit:''},
+    {id:'t7', name:'المشروع الشخصي', type:'check', target:1, unit:''}
+  ];
+
+  function todayStr(d){
+    d = d || new Date();
+    const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+    return `${y}-${m}-${day}`;
+  }
+
+  const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzP1EMrcoRaoqlaDntgThos-0kZK1c4lLVudBD5hsI7ZXrKPrm9QVzOe2lNxVOvwFss/exec';
+
+  const QADA_ORDER = ['fajr','dhuhr','asr','maghrib','isha'];
+  function defaultQada(){
+    return {
+      fajr:    {name:'الفجر',   target:9490, done:0},
+      dhuhr:   {name:'الظهر',   target:9490, done:0},
+      asr:     {name:'العصر',   target:9490, done:0},
+      maghrib: {name:'المغرب',  target:9490, done:0},
+      isha:    {name:'العشاء',  target:9490, done:0}
+    };
+  }
+  function defaultHealth(){
+    return { weight: [], bp: [] };
+  }
+
+  function loadData(){
+    let raw;
+    try{ raw = JSON.parse(localStorage.getItem(STORE_KEY)); }catch(e){ raw = null; }
+    if(!raw){
+      raw = {
+        startDate: todayStr(),
+        threshold: 80,
+        tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
+        days: {},
+        reminders: [{id:'r1', time:'05:00', label:'صلاة الفجر وورد القرآن', enabled:true}],
+        sheetUrl: DEFAULT_SHEET_URL,
+        autoSync: false,
+        qada: defaultQada(),
+        qadaOrder: QADA_ORDER.slice(),
+        health: defaultHealth(),
+        updatedAt: Date.now()
+      };
+      save(raw);
+    }
+    if(!raw.threshold) raw.threshold = 80;
+    if(!raw.reminders) raw.reminders = [];
+    if(!raw.sheetUrl) raw.sheetUrl = DEFAULT_SHEET_URL;
+    if(raw.autoSync === undefined) raw.autoSync = false;
+    if(!raw.qada){
+      raw.qada = defaultQada();
+    } else {
+      QADA_ORDER.forEach(k=>{
+        if(!raw.qada[k]) raw.qada[k] = defaultQada()[k];
+        if(raw.qada[k].done === undefined) raw.qada[k].done = 0;
+        if(raw.qada[k].target === undefined) raw.qada[k].target = 9490;
+      });
+    }
+    if(!raw.qadaOrder || !Array.isArray(raw.qadaOrder)){
+      raw.qadaOrder = QADA_ORDER.slice();
+    } else {
+      // إضافة أي مفتاح جديد ناقص، وإزالة أي مفتاح لم يعد موجوداً
+      QADA_ORDER.forEach(k=>{ if(raw.qadaOrder.indexOf(k)===-1) raw.qadaOrder.push(k); });
+      raw.qadaOrder = raw.qadaOrder.filter(k=> QADA_ORDER.indexOf(k)!==-1);
+    }
+    if(!raw.health) raw.health = defaultHealth();
+    if(!raw.health.weight) raw.health.weight = [];
+    if(!raw.health.bp) raw.health.bp = [];
+    if(!raw.updatedAt) raw.updatedAt = Date.now();
+    return raw;
+  }
+  function saveRaw(d){ localStorage.setItem(STORE_KEY, JSON.stringify(d)); }
+  function save(d){
+    d.updatedAt = Date.now();
+    saveRaw(d);
+    if(d.sheetUrl) debouncedPush();
+  }
+
+  let DATA = loadData();
+
+  function dayIndexFor(dateStr){
+    const start = new Date(DATA.startDate + 'T00:00:00');
+    const cur = new Date(dateStr + 'T00:00:00');
+    const diff = Math.round((cur - start) / 86400000);
+    return diff + 1;
+  }
+  function dateForIndex(idx){
+    const start = new Date(DATA.startDate + 'T00:00:00');
+    const d = new Date(start.getTime() + (idx-1)*86400000);
+    return todayStr(d);
+  }
+
+  function getDayEntry(dateStr){
+    if(!DATA.days[dateStr]) DATA.days[dateStr] = {};
+    return DATA.days[dateStr];
+  }
+
+  function taskRatio(task, value){
+    if(task.type === 'check') return value ? 1 : 0;
+    const v = value || 0;
+    return Math.max(0, Math.min(1, v / (task.target || 1)));
+  }
+
+  function dayCompletion(dateStr){
+    const entry = DATA.days[dateStr] || {};
+    if(DATA.tasks.length === 0) return 0;
+    let sum = 0;
+    DATA.tasks.forEach(t => sum += taskRatio(t, entry[t.id]));
+    return sum / DATA.tasks.length;
+  }
+
+  // ---------- currently viewed day (for "today" tab; can navigate) ----------
+  let viewedDate = todayStr();
+
+  function renderHeader(){
+    const idx = Math.max(1, Math.min(365, dayIndexFor(todayStr())));
+    document.getElementById('dayCountText').innerHTML = `اليوم ${ar(idx)} <small>من ٣٦٥</small>`;
+    const comp = dayCompletion(todayStr());
+    document.getElementById('todayProgressBar').style.width = (comp*100)+'%';
+    document.getElementById('todayProgressLabel').textContent = `${ar(Math.round(comp*100))}٪ من مهام اليوم`;
+    const streak = computeStreak();
+    document.getElementById('streakVal').textContent = ar(streak.current);
+    const badge = document.getElementById('headerSyncBadge');
+    if(badge && !badge.textContent){
+      badge.textContent = DATA.sheetUrl ? '☁ مزامنة مفعّلة' : '';
+    }
+  }
+
+  function computeStreak(){
+    const th = (DATA.threshold||80)/100;
+    let current = 0, best = 0, run = 0;
+    // walk backward from today through startDate
+    let cursor = new Date(todayStr()+'T00:00:00');
+    const start = new Date(DATA.startDate+'T00:00:00');
+    let countingCurrent = true;
+    while(cursor >= start){
+      const ds = todayStr(cursor);
+      const comp = dayCompletion(ds);
+      const ok = comp >= th && Object.keys(DATA.days[ds]||{}).length>0;
+      if(ok){
+        run++;
+        if(countingCurrent) current = run;
+        best = Math.max(best, run);
+      } else {
+        run = 0;
+        countingCurrent = false;
+      }
+      cursor.setDate(cursor.getDate()-1);
+    }
+    return {current, best};
+  }
+
+  const TASK_ICONS = {t1:'🕌', t2:'📖', t3:'🏃', t4:'🥗', t5:'💧', t6:'💬', t7:'✍️'};
+  function iconFor(task){ return TASK_ICONS[task.id] || (task.type==='check' ? '✔' : '🔢'); }
+
+  function renderTodayTab(){
+    const wrap = document.getElementById('taskListToday');
+    wrap.innerHTML = '';
+    const entry = getDayEntry(viewedDate);
+    DATA.tasks.forEach(task => {
+      const val = entry[task.id] || 0;
+      const ratio = taskRatio(task, val);
+      const row = document.createElement('div');
+      row.className = 'task';
+      const iconDone = ratio >= 1;
+      let controlHtml = '';
+      if(task.type === 'check'){
+        controlHtml = `<button class="check-toggle ${val? 'on':''}" data-task="${task.id}">✓</button>`;
+      } else {
+        controlHtml = `
+          <div class="counter-ctrl">
+            <button data-act="dec" data-task="${task.id}">−</button>
+            <span class="counter-val">${ar(val)}</span>
+            <button data-act="inc" data-task="${task.id}">+</button>
+          </div>`;
+      }
+      row.innerHTML = `
+        <div class="task-icon ${iconDone?'done':''}">${iconFor(task)}</div>
+        <div class="task-body">
+          <div class="task-name">${task.name}</div>
+          <div class="task-sub">${task.type==='check' ? 'إنجاز/عدم إنجاز' : `الهدف: ${ar(task.target)} ${task.unit}`}</div>
+          <div class="task-bar"><div class="task-bar-inner" style="width:${ratio*100}%"></div></div>
+        </div>
+        ${controlHtml}
+      `;
+      wrap.appendChild(row);
+    });
+
+    const idx = dayIndexFor(viewedDate);
+    const dLabel = new Intl.DateTimeFormat('ar-EG', {weekday:'long', day:'numeric', month:'long'}).format(new Date(viewedDate+'T00:00:00'));
+    document.getElementById('todayDateLabel').textContent = viewedDate === todayStr() ? `(${dLabel})` : `(${dLabel} - اليوم ${ar(idx)})`;
+    document.getElementById('dayNavNote').textContent = viewedDate === todayStr() ? '' : 'أنت تعرض يوماً سابقاً وليس اليوم الحالي.';
+
+    wrap.querySelectorAll('[data-act]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const tid = btn.getAttribute('data-task');
+        const act = btn.getAttribute('data-act');
+        const e = getDayEntry(viewedDate);
+        let v = e[tid]||0;
+        const task = DATA.tasks.find(t=>t.id===tid);
+        v = act==='inc' ? v+1 : Math.max(0, v-1);
+        e[tid] = v;
+        save(DATA);
+        renderTodayTab(); renderHeader();
+      });
+    });
+    wrap.querySelectorAll('.check-toggle').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const tid = btn.getAttribute('data-task');
+        const e = getDayEntry(viewedDate);
+        e[tid] = e[tid] ? 0 : 1;
+        save(DATA);
+        renderTodayTab(); renderHeader();
+      });
+    });
+  }
+
+  // ---------- Qada tab (قضاء الصلوات الفائتة - عداد تراكمي مستقل) ----------
+  const QADA_ICONS = {fajr:'🌅', dhuhr:'☀️', asr:'🌤️', maghrib:'🌇', isha:'🌙'};
+  const QADA_RING_CIRC = 2 * Math.PI * 52;
+  let qadaEditOpen = {};
+
+  function renderQada(){
+    let totalDone = 0, totalTarget = 0;
+    QADA_ORDER.forEach(k=>{
+      const q = DATA.qada[k];
+      totalDone += (q.done||0);
+      totalTarget += (q.target||0);
+    });
+    const remaining = Math.max(0, totalTarget - totalDone);
+    const pct = totalTarget>0 ? Math.min(100, Math.round((totalDone/totalTarget)*100)) : 0;
+
+    document.getElementById('qadaSummaryDone').textContent = ar(totalDone);
+    document.getElementById('qadaSummaryLabel').textContent = `صلاة مقضية من إجمالي ${ar(totalTarget)}`;
+    document.getElementById('qadaSummaryRemaining').textContent = remaining>0 ? `تبقّى ${ar(remaining)} صلاة لإتمام الهدف` : 'تم قضاء جميع الصلوات المستهدفة 🎉';
+    document.getElementById('qadaSummaryPct').textContent = `٪${ar(pct)}`;
+    const ringFg = document.getElementById('qadaRingFg');
+    ringFg.style.strokeDasharray = QADA_RING_CIRC.toFixed(1);
+    ringFg.style.strokeDashoffset = (QADA_RING_CIRC * (1 - pct/100)).toFixed(1);
+
+    const listCard = document.getElementById('qadaListCard');
+    listCard.innerHTML = '';
+    const order = DATA.qadaOrder;
+    order.forEach((k)=>{
+      const q = DATA.qada[k];
+      const rRemaining = Math.max(0, (q.target||0) - (q.done||0));
+      const rowPct = q.target ? Math.min(100, (q.done/q.target)*100) : 0;
+      const isOpen = !!qadaEditOpen[k];
+      const iconIdx = QADA_ORDER.indexOf(k);
+      const card = document.createElement('div');
+      card.className = 'qada-card';
+      card.innerHTML = `
+        <div class="qada-card-top">
+          <div class="qada-icon-circle qada-icon-${iconIdx % 5}">${QADA_ICONS[k]}</div>
+          <div class="qada-card-info">
+            <div class="qada-card-name">${q.name}</div>
+            <div class="qada-card-sub">متبقٍ <b>${ar(rRemaining)}</b> من ${ar(q.target)}</div>
+          </div>
+          <button class="qada-edit-toggle ${isOpen?'active':''}" data-qedit="${k}">✎</button>
+        </div>
+        <div class="qada-card-bar"><div class="qada-card-bar-inner" style="width:${rowPct}%"></div></div>
+        <div class="qada-card-actions">
+          <button class="qada-btn minus" data-qact="dec" data-qk="${k}">−١</button>
+          <div class="qada-card-count">${ar(q.done)}</div>
+          <button class="qada-btn" data-qact="inc" data-qk="${k}">+١</button>
+          <button class="qada-btn" data-qact="inc5" data-qk="${k}">+٥</button>
+          <button class="qada-btn" data-qact="inc10" data-qk="${k}">+١٠</button>
+        </div>
+        <div class="qada-edit-panel ${isOpen?'show':''}">
+          <label>الهدف الكلي لهذه الصلاة:</label>
+          <input type="number" min="0" value="${q.target}" data-qtarget="${k}">
+        </div>
+      `;
+      listCard.appendChild(card);
+    });
+
+    listCard.querySelectorAll('[data-qact]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const k = btn.getAttribute('data-qk');
+        const act = btn.getAttribute('data-qact');
+        const q = DATA.qada[k];
+        const delta = act==='dec' ? -1 : (act==='inc10' ? 10 : (act==='inc5' ? 5 : 1));
+        q.done = Math.max(0, (q.done||0) + delta);
+        save(DATA);
+        renderQada();
+      });
+    });
+    listCard.querySelectorAll('[data-qedit]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const k = btn.getAttribute('data-qedit');
+        qadaEditOpen[k] = !qadaEditOpen[k];
+        renderQada();
+      });
+    });
+    listCard.querySelectorAll('[data-qtarget]').forEach(inp=>{
+      inp.addEventListener('change', ()=>{
+        const k = inp.getAttribute('data-qtarget');
+        DATA.qada[k].target = Math.max(0, parseInt(inp.value)||0);
+        save(DATA);
+        renderQada();
+      });
+    });
+  }
+
+  // ---------- Health tab (الضغط والوزن - سجل تراكمي بالتاريخ) ----------
+  function scalePoints(values, width, height, padX, padY){
+    const n = values.length;
+    if(n===0) return [];
+    const min = Math.min(...values), max = Math.max(...values);
+    const range = (max-min) || 1;
+    const stepX = n>1 ? (width-2*padX)/(n-1) : 0;
+    return values.map((v,i)=>{
+      const x = padX + stepX*i;
+      const y = height-padY - ((v-min)/range)*(height-2*padY);
+      return {x,y};
+    });
+  }
+  function pointsToPath(pts){ return pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '); }
+
+  function renderWeightChart(entries){
+    const wrap = document.getElementById('weightChartWrap');
+    const sorted = entries.slice().sort((a,b)=> a.date.localeCompare(b.date));
+    const recent = sorted.slice(-20);
+    if(recent.length < 2){
+      wrap.innerHTML = '<div class="health-empty">أضف قراءتين على الأقل ليظهر الرسم البياني.</div>';
+      return;
+    }
+    const W=300,H=90;
+    const pts = scalePoints(recent.map(e=>e.value), W, H, 8, 10);
+    const circles = pts.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.5" fill="var(--primary)"/>`).join('');
+    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:90px; display:block;">
+      <polyline points="${pointsToPath(pts)}" fill="none" stroke="var(--primary-light)" stroke-width="2"/>
+      ${circles}
+    </svg>`;
+  }
+
+  function renderBpChart(entries){
+    const wrap = document.getElementById('bpChartWrap');
+    const sorted = entries.slice().sort((a,b)=> a.date.localeCompare(b.date));
+    const recent = sorted.slice(-20);
+    if(recent.length < 2){
+      wrap.innerHTML = '<div class="health-empty">أضف قراءتين على الأقل ليظهر الرسم البياني.</div>';
+      return;
+    }
+    const W=300,H=90, padX=8, padY=10;
+    const sysVals = recent.map(e=>e.sys), diaVals = recent.map(e=>e.dia);
+    const all = sysVals.concat(diaVals);
+    const min = Math.min(...all), max = Math.max(...all);
+    const range = (max-min) || 1;
+    const n = recent.length;
+    const stepX = n>1 ? (W-2*padX)/(n-1) : 0;
+    function toPts(vals){
+      return vals.map((v,i)=>{
+        const x = padX+stepX*i;
+        const y = H-padY - ((v-min)/range)*(H-2*padY);
+        return {x,y};
+      });
+    }
+    const sysPath = pointsToPath(toPts(sysVals));
+    const diaPath = pointsToPath(toPts(diaVals));
+    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:90px; display:block;">
+      <polyline points="${diaPath}" fill="none" stroke="var(--primary-light)" stroke-width="2"/>
+      <polyline points="${sysPath}" fill="none" stroke="var(--accent-2)" stroke-width="2"/>
+    </svg>
+    <div style="display:flex; gap:14px; font-size:11px; color:var(--muted); margin-top:4px;">
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--accent-2);margin-inline-end:4px;"></span>الانقباضي</span>
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--primary-light);margin-inline-end:4px;"></span>الانبساطي</span>
+    </div>`;
+  }
+
+  function bpCategory(sys,dia){
+    if(sys<90 || dia<60) return {label:'منخفض', cls:'badge-normal'};
+    if(sys<120 && dia<80) return {label:'طبيعي', cls:'badge-normal'};
+    if(sys<130 && dia<80) return {label:'مرتفع قليلاً', cls:'badge-elevated'};
+    if(sys<140 || dia<90) return {label:'ارتفاع - المرحلة ١', cls:'badge-elevated'};
+    if(sys<180 || dia<120) return {label:'ارتفاع - المرحلة ٢', cls:'badge-high'};
+    return {label:'أزمة ارتفاع — راجع الطوارئ', cls:'badge-high'};
+  }
+
+  function renderWeightLogList(){
+    const wrap = document.getElementById('weightLogList');
+    const sorted = DATA.health.weight.slice().sort((a,b)=> b.date.localeCompare(a.date)).slice(0,10);
+    if(sorted.length===0){ wrap.innerHTML = '<div class="health-empty">لا توجد قراءات بعد.</div>'; return; }
+    wrap.innerHTML = sorted.map(e=>`
+      <div class="health-log-row">
+        <span class="health-log-date">${e.date}</span>
+        <span class="health-log-val">${ar(e.value)} كغم</span>
+        <button class="health-log-del" data-wdel="${e.id}">🗑</button>
+      </div>`).join('');
+    wrap.querySelectorAll('[data-wdel]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        DATA.health.weight = DATA.health.weight.filter(x=>x.id!==btn.getAttribute('data-wdel'));
+        save(DATA); renderHealth();
+      });
+    });
+  }
+
+  function renderBpLogList(){
+    const wrap = document.getElementById('bpLogList');
+    const sorted = DATA.health.bp.slice().sort((a,b)=> b.date.localeCompare(a.date)).slice(0,10);
+    if(sorted.length===0){ wrap.innerHTML = '<div class="health-empty">لا توجد قراءات بعد.</div>'; return; }
+    wrap.innerHTML = sorted.map(e=>`
+      <div class="health-log-row">
+        <span class="health-log-date">${e.date}</span>
+        <span class="health-log-val">${ar(e.sys)}/${ar(e.dia)}${e.pulse?` <span style="color:var(--muted); font-weight:500;">(${ar(e.pulse)} bpm)</span>`:''}</span>
+        <button class="health-log-del" data-bdel="${e.id}">🗑</button>
+      </div>`).join('');
+    wrap.querySelectorAll('[data-bdel]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        DATA.health.bp = DATA.health.bp.filter(x=>x.id!==btn.getAttribute('data-bdel'));
+        save(DATA); renderHealth();
+      });
+    });
+  }
+
+  function renderHealth(){
+    ['weightDateInput','bpDateInput'].forEach(id=>{
+      const el = document.getElementById(id);
+      if(el && !el.value) el.value = todayStr();
+    });
+
+    const w = DATA.health.weight.slice().sort((a,b)=> a.date.localeCompare(b.date));
+    const lastW = w[w.length-1];
+    document.getElementById('healthWeightVal').textContent = lastW ? `${ar(lastW.value)} كغم` : '—';
+    let sub = '';
+    if(w.length>=2){
+      const diff = lastW.value - w[w.length-2].value;
+      const diffAbs = ar(Math.abs(diff).toFixed(1));
+      sub = diff===0 ? 'لا تغيير عن آخر قراءة' : (diff>0 ? `+${diffAbs} كغم عن آخر قراءة` : `-${diffAbs} كغم عن آخر قراءة`);
+    }
+    document.getElementById('healthWeightSub').textContent = sub;
+    renderWeightChart(DATA.health.weight);
+    renderWeightLogList();
+
+    const b = DATA.health.bp.slice().sort((a,b)=> a.date.localeCompare(b.date));
+    const lastB = b[b.length-1];
+    document.getElementById('healthBpVal').textContent = lastB ? `${ar(lastB.sys)}/${ar(lastB.dia)}` : '—';
+    const badgeEl = document.getElementById('healthBpBadge');
+    badgeEl.innerHTML = lastB ? (()=>{ const c = bpCategory(lastB.sys,lastB.dia); return `<span class="hm-badge ${c.cls}">${c.label}</span>`; })() : '';
+    renderBpChart(DATA.health.bp);
+    renderBpLogList();
+  }
+
+  document.getElementById('addWeightBtn').addEventListener('click', ()=>{
+    const dateEl = document.getElementById('weightDateInput');
+    const valEl = document.getElementById('weightValInput');
+    const date = dateEl.value || todayStr();
+    const val = parseFloat(valEl.value);
+    if(!val || val<=0){ alert('أدخل وزناً صحيحاً.'); return; }
+    DATA.health.weight.push({id:'w'+Date.now(), date, value: val});
+    save(DATA);
+    valEl.value = '';
+    renderHealth();
+  });
+
+  document.getElementById('addBpBtn').addEventListener('click', ()=>{
+    const date = document.getElementById('bpDateInput').value || todayStr();
+    const sys = parseInt(document.getElementById('bpSysInput').value);
+    const dia = parseInt(document.getElementById('bpDiaInput').value);
+    const pulseRaw = document.getElementById('bpPulseInput').value;
+    const pulse = pulseRaw ? parseInt(pulseRaw) : null;
+    if(!sys || !dia){ alert('أدخل قيمتي الانقباضي والانبساطي.'); return; }
+    DATA.health.bp.push({id:'b'+Date.now(), date, sys, dia, pulse});
+    save(DATA);
+    document.getElementById('bpSysInput').value = '';
+    document.getElementById('bpDiaInput').value = '';
+    document.getElementById('bpPulseInput').value = '';
+    renderHealth();
+  });
+
+  // ---------- Grid tab ----------
+  const MONTH_NAMES = ['الشهر ١','الشهر ٢','الشهر ٣','الشهر ٤','الشهر ٥','الشهر ٦','الشهر ٧','الشهر ٨','الشهر ٩','الشهر ١٠','الشهر ١١','الشهر ١٢'];
+  function renderGrid(){
+    const wrap = document.getElementById('monthsWrap');
+    wrap.innerHTML = '';
+    const todayIdx = dayIndexFor(todayStr());
+    let idx = 1;
+    for(let m=0; m<13; m++){
+      if(idx>365) break;
+      const block = document.createElement('div');
+      block.className = 'month-block';
+      const daysInBlock = Math.min(30, 365-idx+1);
+      block.innerHTML = `<div class="month-label">${MONTH_NAMES[m] || ('الشهر '+ar(m+1))} <span style="color:var(--muted); font-weight:400;">(أيام ${ar(idx)}–${ar(idx+daysInBlock-1)})</span></div><div class="day-grid"></div>`;
+      const grid = block.querySelector('.day-grid');
+      for(let i=0;i<daysInBlock;i++){
+        const dIdx = idx+i;
+        const ds = dateForIndex(dIdx);
+        const comp = DATA.days[ds] ? dayCompletion(ds) : -1;
+        const cell = document.createElement('div');
+        cell.className = 'day-cell' + (dIdx>todayIdx?' future':'') + (dIdx===todayIdx?' today':'');
+        if(comp >= 1) cell.style.background = 'var(--primary)';
+        else if(comp > 0) cell.style.background = 'var(--primary-light)';
+        cell.textContent = ar(dIdx);
+        cell.style.color = comp>0 ? '#fff' : '';
+        cell.addEventListener('click', ()=> openDaySheet(ds, dIdx));
+        grid.appendChild(cell);
+      }
+      wrap.appendChild(block);
+      idx += daysInBlock;
+    }
+  }
+
+  function openDaySheet(dateStr, idx){
+    const overlay = document.getElementById('dayOverlay');
+    const body = document.getElementById('dayOverlayBody');
+    const dLabel = new Intl.DateTimeFormat('ar-EG', {weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(new Date(dateStr+'T00:00:00'));
+    document.getElementById('dayOverlayTitle').textContent = `اليوم ${ar(idx)} — ${dLabel}`;
+    const entry = DATA.days[dateStr] || {};
+    let html = '';
+    DATA.tasks.forEach(t=>{
+      const val = entry[t.id]||0;
+      const ratio = taskRatio(t, val);
+      html += `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed var(--line);">
+        <span>${t.name}</span>
+        <span style="font-weight:700; color:var(--primary);">${t.type==='check' ? (val? 'تم ✓':'لم يتم') : `${ar(val)} / ${ar(t.target)} ${t.unit}`}</span>
+      </div>`;
+    });
+    if(!html) html = '<div class="note">لا توجد بيانات لهذا اليوم.</div>';
+    body.innerHTML = html;
+    overlay.classList.add('show');
+  }
+  document.getElementById('dayOverlayClose').addEventListener('click', ()=> document.getElementById('dayOverlay').classList.remove('show'));
+  document.getElementById('dayOverlay').addEventListener('click', (e)=>{ if(e.target.id==='dayOverlay') e.currentTarget.classList.remove('show'); });
+
+  // ---------- Stats tab ----------
+  const MONTH_NAMES_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  let statsYear = 'all';   // 'all' or e.g. '2026'
+  let statsMonth = 'all';  // 'all' or '01'..'12' (only meaningful when statsYear != 'all')
+
+  function allTrackedDays(){
+    return Object.keys(DATA.days).filter(ds => Object.keys(DATA.days[ds]).length>0);
+  }
+
+  function getFilteredTrackedDays(){
+    return allTrackedDays().filter(ds=>{
+      if(statsYear !== 'all' && ds.slice(0,4) !== statsYear) return false;
+      if(statsYear !== 'all' && statsMonth !== 'all' && ds.slice(5,7) !== statsMonth) return false;
+      return true;
+    });
+  }
+
+  function populateStatsFilters(){
+    const yearSel = document.getElementById('statsYearSelect');
+    const monthSel = document.getElementById('statsMonthSelect');
+    if(!yearSel || !monthSel) return;
+
+    const years = new Set();
+    allTrackedDays().forEach(ds=> years.add(ds.slice(0,4)));
+    years.add(String(new Date().getFullYear()));
+    const sortedYears = Array.from(years).sort((a,b)=> b-a);
+
+    yearSel.innerHTML = '<option value="all">كل السنوات</option>' +
+      sortedYears.map(y=>`<option value="${y}">${ar(y)}</option>`).join('');
+    yearSel.value = sortedYears.includes(statsYear) ? statsYear : 'all';
+    statsYear = yearSel.value;
+
+    monthSel.innerHTML = '<option value="all">كل الشهور</option>' +
+      MONTH_NAMES_AR.map((name,i)=>{
+        const mm = String(i+1).padStart(2,'0');
+        return `<option value="${mm}">${name}</option>`;
+      }).join('');
+    monthSel.disabled = (statsYear === 'all');
+    monthSel.value = (statsYear !== 'all') ? statsMonth : 'all';
+    statsMonth = monthSel.value;
+  }
+
+  function periodLabelText(){
+    if(statsYear === 'all') return '';
+    if(statsMonth === 'all') return `- ${ar(statsYear)}`;
+    const idx = parseInt(statsMonth,10)-1;
+    return `- ${MONTH_NAMES_AR[idx]} ${ar(statsYear)}`;
+  }
+
+  function renderStatsBreakdown(){
+    const card = document.getElementById('statBreakdownCard');
+    const title = document.getElementById('statBreakdownTitle');
+    const wrap = document.getElementById('statBreakdownBars');
+    wrap.innerHTML = '';
+
+    if(statsYear === 'all'){
+      // توزيع حسب السنة
+      const years = {};
+      allTrackedDays().forEach(ds=>{
+        const y = ds.slice(0,4);
+        (years[y] = years[y]||[]).push(ds);
+      });
+      const yearKeys = Object.keys(years).sort((a,b)=> b-a);
+      if(yearKeys.length <= 1){ card.style.display='none'; return; }
+      title.textContent = 'المعدل حسب السنة';
+      yearKeys.forEach(y=>{
+        const days = years[y];
+        const avg = days.reduce((s,ds)=>s+dayCompletion(ds),0)/days.length;
+        const pct = Math.round(avg*100);
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML = `<div class="name">${ar(y)}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><div class="pct">٪${ar(pct)}</div>`;
+        wrap.appendChild(row);
+      });
+      card.style.display = 'block';
+    } else if(statsMonth === 'all'){
+      // توزيع حسب الشهر ضمن السنة المختارة
+      const months = {};
+      allTrackedDays().forEach(ds=>{
+        if(ds.slice(0,4) !== statsYear) return;
+        const m = ds.slice(5,7);
+        (months[m] = months[m]||[]).push(ds);
+      });
+      const monthKeys = Object.keys(months).sort();
+      if(monthKeys.length === 0){ card.style.display='none'; return; }
+      title.textContent = `المعدل حسب الشهر - ${ar(statsYear)}`;
+      monthKeys.forEach(m=>{
+        const days = months[m];
+        const avg = days.reduce((s,ds)=>s+dayCompletion(ds),0)/days.length;
+        const pct = Math.round(avg*100);
+        const idx = parseInt(m,10)-1;
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML = `<div class="name">${MONTH_NAMES_AR[idx]}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><div class="pct">٪${ar(pct)}</div>`;
+        wrap.appendChild(row);
+      });
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  }
+
+  function renderStats(){
+    populateStatsFilters();
+
+    // السلسلة (streak) تبقى محسوبة على كامل السجل دائماً
+    const streak = computeStreak();
+    document.getElementById('statStreak').textContent = ar(streak.current);
+    document.getElementById('statBest').textContent = ar(streak.best);
+
+    const trackedDays = getFilteredTrackedDays();
+    let avg = 0;
+    if(trackedDays.length){
+      avg = trackedDays.reduce((s,ds)=>s+dayCompletion(ds),0) / trackedDays.length;
+    }
+    document.getElementById('statAvg').textContent = `٪${ar(Math.round(avg*100))}`;
+
+    const periodLabel = periodLabelText();
+    document.getElementById('statBarsPeriodLabel').textContent = periodLabel;
+    document.getElementById('statTotalsPeriodLabel').textContent = periodLabel;
+
+    const barsWrap = document.getElementById('statBars');
+    barsWrap.innerHTML = '';
+    if(trackedDays.length === 0){
+      barsWrap.innerHTML = '<div class="note">لا توجد بيانات مسجّلة في هذه الفترة.</div>';
+    } else {
+      DATA.tasks.forEach(t=>{
+        let s=0;
+        trackedDays.forEach(ds=> s += taskRatio(t, DATA.days[ds][t.id]));
+        const pct = trackedDays.length ? Math.round((s/trackedDays.length)*100) : 0;
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML = `<div class="name">${t.name}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><div class="pct">٪${ar(pct)}</div>`;
+        barsWrap.appendChild(row);
+      });
+    }
+
+    const totalsWrap = document.getElementById('statTotals');
+    totalsWrap.innerHTML = '';
+    const counterTasks = DATA.tasks.filter(t=>t.type==='counter');
+    if(trackedDays.length > 0 && counterTasks.length > 0){
+      counterTasks.forEach(t=>{
+        let total = 0;
+        trackedDays.forEach(ds=> total += (DATA.days[ds][t.id]||0));
+        const div = document.createElement('div');
+        div.style.cssText = 'display:flex; justify-content:space-between; font-size:14px;';
+        div.innerHTML = `<span>${t.name}</span><b style="color:var(--primary)">${ar(total)} ${t.unit}</b>`;
+        totalsWrap.appendChild(div);
+      });
+    }
+
+    renderStatsBreakdown();
+  }
+
+  document.getElementById('statsYearSelect').addEventListener('change', function(){
+    statsYear = this.value;
+    statsMonth = 'all';
+    renderStats();
+  });
+  document.getElementById('statsMonthSelect').addEventListener('change', function(){
+    statsMonth = this.value;
+    renderStats();
+  });
+
+  // ---------- Settings tab ----------
+  function renderSettings(){
+    document.getElementById('startDateInput').value = DATA.startDate;
+    document.getElementById('thresholdInput').value = DATA.threshold;
+    document.getElementById('sheetUrlInput').value = DATA.sheetUrl || '';
+
+    const listWrap = document.getElementById('taskEditList');
+    listWrap.innerHTML = '';
+    DATA.tasks.forEach((t, i)=>{
+      const isFirst = i===0, isLast = i===DATA.tasks.length-1;
+      const row = document.createElement('div');
+      row.className = 'task-edit-row';
+      row.innerHTML = `
+        <div class="task-move">
+          <button data-tmove="up" data-tid="${t.id}" ${isFirst?'disabled':''}>▲</button>
+          <button data-tmove="down" data-tid="${t.id}" ${isLast?'disabled':''}>▼</button>
+        </div>
+        <input type="text" value="${t.name}" data-field="name" data-id="${t.id}">
+        <select data-field="type" data-id="${t.id}">
+          <option value="counter" ${t.type==='counter'?'selected':''}>عدّاد</option>
+          <option value="check" ${t.type==='check'?'selected':''}>إنجاز</option>
+        </select>
+        <input type="number" value="${t.target}" min="1" data-field="target" data-id="${t.id}" style="display:${t.type==='check'?'none':'block'}">
+        <button class="icon-btn" data-del="${t.id}">🗑</button>
+      `;
+      listWrap.appendChild(row);
+    });
+    listWrap.querySelectorAll('[data-tmove]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = btn.getAttribute('data-tid');
+        const dir = btn.getAttribute('data-tmove')==='up' ? -1 : 1;
+        const idx = DATA.tasks.findIndex(t=>t.id===id);
+        const newIdx = idx + dir;
+        if(newIdx < 0 || newIdx >= DATA.tasks.length) return;
+        const tmp = DATA.tasks[idx];
+        DATA.tasks[idx] = DATA.tasks[newIdx];
+        DATA.tasks[newIdx] = tmp;
+        save(DATA);
+        renderSettings(); renderTodayTab(); renderStats();
+      });
+    });
+    listWrap.querySelectorAll('input,select').forEach(el=>{
+      el.addEventListener('change', ()=>{
+        const id = el.getAttribute('data-id');
+        const field = el.getAttribute('data-field');
+        const task = DATA.tasks.find(t=>t.id===id);
+        if(field==='target') task.target = Math.max(1, parseInt(el.value)||1);
+        else task[field] = el.value;
+        save(DATA);
+        renderSettings(); renderTodayTab(); renderStats();
+      });
+    });
+    listWrap.querySelectorAll('[data-del]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(!confirm('حذف هذه المهمة من كل الأيام؟ لن يتم حذف البيانات المسجلة سابقاً.')) return;
+        DATA.tasks = DATA.tasks.filter(t=>t.id!==btn.getAttribute('data-del'));
+        save(DATA);
+        renderSettings(); renderTodayTab(); renderStats();
+      });
+    });
+
+    const remWrap = document.getElementById('remindersList');
+    remWrap.innerHTML = '';
+    DATA.reminders.forEach(r=>{
+      const row = document.createElement('div');
+      row.className = 'rem-row';
+      row.innerHTML = `
+        <input type="time" value="${r.time}" data-rid="${r.id}" data-rf="time">
+        <label class="switch">
+          <input type="checkbox" ${r.enabled?'checked':''} data-rid="${r.id}" data-rf="enabled">
+          <span class="slider"></span>
+        </label>
+        <button class="icon-btn" data-rdel="${r.id}">🗑</button>
+      `;
+      remWrap.appendChild(row);
+    });
+    remWrap.querySelectorAll('[data-rf]').forEach(el=>{
+      el.addEventListener('change', ()=>{
+        const r = DATA.reminders.find(r=>r.id===el.getAttribute('data-rid'));
+        const f = el.getAttribute('data-rf');
+        r[f] = f==='enabled' ? el.checked : el.value;
+        save(DATA);
+        scheduleReminders();
+      });
+    });
+    remWrap.querySelectorAll('[data-rdel]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        DATA.reminders = DATA.reminders.filter(r=>r.id!==btn.getAttribute('data-rdel'));
+        save(DATA);
+        renderSettings(); scheduleReminders();
+      });
+    });
+  }
+
+  document.getElementById('startDateInput').addEventListener('change', (e)=>{
+    DATA.startDate = e.target.value;
+    save(DATA);
+    renderHeader(); renderGrid(); renderStats();
+  });
+  document.getElementById('thresholdInput').addEventListener('change', (e)=>{
+    DATA.threshold = Math.max(10, Math.min(100, parseInt(e.target.value)||80));
+    save(DATA);
+    renderHeader(); renderStats();
+  });
+
+  document.getElementById('sheetUrlInput').addEventListener('change', (e)=>{
+    DATA.sheetUrl = e.target.value.trim();
+    save(DATA);
+    startPeriodicSync();
+    if(DATA.sheetUrl) pullFromSheet();
+  });
+  document.getElementById('syncNowBtn').addEventListener('click', syncNow);
+
+  document.getElementById('addTaskBtn').addEventListener('click', ()=>{
+    const id = 't' + Date.now();
+    DATA.tasks.push({id, name:'مهمة جديدة', type:'check', target:1, unit:''});
+    save(DATA);
+    renderSettings(); renderTodayTab();
+  });
+
+  document.getElementById('addRemBtn').addEventListener('click', ()=>{
+    const id = 'r' + Date.now();
+    DATA.reminders.push({id, time:'20:00', label:'تذكير', enabled:true});
+    save(DATA);
+    renderSettings(); scheduleReminders();
+  });
+
+  document.getElementById('notifPermBtn').addEventListener('click', ()=>{
+    if(!('Notification' in window)){ alert('المتصفح لا يدعم الإشعارات.'); return; }
+    Notification.requestPermission().then(p=>{
+      if(p==='granted'){ scheduleReminders(); alert('تم تفعيل الإشعارات.'); }
+      else alert('لم يتم منح إذن الإشعارات.');
+    });
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', ()=>{
+    const blob = new Blob([JSON.stringify(DATA,null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'تحدي-365-نسخة-احتياطية.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById('importBtn').addEventListener('click', ()=> document.getElementById('importFile').click());
+  document.getElementById('importFile').addEventListener('change', (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      try{
+        const parsed = JSON.parse(reader.result);
+        if(!parsed.tasks || !parsed.days) throw new Error('bad file');
+        DATA = parsed;
+        if(!DATA.threshold) DATA.threshold = 80;
+        if(!DATA.reminders) DATA.reminders = [];
+        if(!DATA.qada){
+          DATA.qada = defaultQada();
+        } else {
+          QADA_ORDER.forEach(k=>{
+            if(!DATA.qada[k]) DATA.qada[k] = defaultQada()[k];
+            if(DATA.qada[k].done === undefined) DATA.qada[k].done = 0;
+            if(DATA.qada[k].target === undefined) DATA.qada[k].target = 9490;
+          });
+        }
+        if(!DATA.qadaOrder || !Array.isArray(DATA.qadaOrder)){
+          DATA.qadaOrder = QADA_ORDER.slice();
+        } else {
+          QADA_ORDER.forEach(k=>{ if(DATA.qadaOrder.indexOf(k)===-1) DATA.qadaOrder.push(k); });
+          DATA.qadaOrder = DATA.qadaOrder.filter(k=> QADA_ORDER.indexOf(k)!==-1);
+        }
+        if(!DATA.health) DATA.health = defaultHealth();
+        if(!DATA.health.weight) DATA.health.weight = [];
+        if(!DATA.health.bp) DATA.health.bp = [];
+        save(DATA);
+        renderAll();
+        alert('تم استيراد البيانات بنجاح.');
+      }catch(err){ alert('تعذّر قراءة الملف. تأكد أنه ملف نسخة احتياطية صحيح.'); }
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    if(!confirm('سيتم حذف كل البيانات المسجلة نهائياً. هل أنت متأكد؟')) return;
+    localStorage.removeItem(STORE_KEY);
+    DATA = loadData();
+    renderAll();
+  });
+
+  // ---------- Reminders (foreground only) ----------
+  let reminderTimers = [];
+  function scheduleReminders(){
+    reminderTimers.forEach(t=>clearTimeout(t));
+    reminderTimers = [];
+    if(!('Notification' in window) || Notification.permission !== 'granted') return;
+    DATA.reminders.filter(r=>r.enabled).forEach(r=>{
+      const [hh,mm] = r.time.split(':').map(Number);
+      const now = new Date();
+      let next = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+      if(next <= now) next.setDate(next.getDate()+1);
+      const delay = next - now;
+      const t = setTimeout(function fire(){
+        try{ new Notification('تحدي ٣٦٥', {body: r.label || 'حان وقت مهمة اليوم', tag: r.id}); }catch(e){}
+        const t2 = setTimeout(fire, 24*3600*1000);
+        reminderTimers.push(t2);
+      }, delay);
+      reminderTimers.push(t);
+    });
+  }
+
+  // ---------- Google Sheets sync ----------
+  function setSyncStatus(text){
+    const el = document.getElementById('syncStatus');
+    if(el) el.textContent = text;
+    const badge = document.getElementById('headerSyncBadge');
+    if(badge){
+      if(!DATA.sheetUrl) badge.textContent = '';
+      else if(text.indexOf('تعذّر') === 0) badge.textContent = '⚠ ' + text;
+      else badge.textContent = '☁ متزامن مع الشيت';
+    }
+  }
+  function debounce(fn, wait){
+    let t;
+    return function(...args){ clearTimeout(t); t = setTimeout(()=>fn.apply(this,args), wait); };
+  }
+  function richnessScore(d){
+    if(!d || !d.tasks) return -1;
+    const trackedDays = Object.keys(d.days||{}).filter(ds => Object.keys(d.days[ds]||{}).length>0).length;
+    let qadaTotal = 0;
+    if(d.qada) QADA_ORDER.forEach(k=>{ if(d.qada[k]) qadaTotal += (d.qada[k].done||0); });
+    let healthTotal = 0;
+    if(d.health){ healthTotal += (d.health.weight||[]).length + (d.health.bp||[]).length; }
+    return trackedDays*100 + (d.tasks.length||0) + qadaTotal + healthTotal;
+  }
+
+  async function pushToSheet(){
+    if(!DATA.sheetUrl) return;
+    setSyncStatus('جارِ الرفع إلى الشيت...');
+    try{
+      await fetch(DATA.sheetUrl, {
+        method:'POST',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({data: DATA})
+      });
+      setSyncStatus('آخر رفع ناجح: ' + new Date().toLocaleTimeString('ar-EG'));
+    }catch(err){
+      setSyncStatus('تعذّر الرفع. تحقق من الرابط والاتصال بالإنترنت.');
+    }
+  }
+  const debouncedPush = debounce(pushToSheet, 1200);
+
+  async function pullFromSheet(){
+    if(!DATA.sheetUrl) return false;
+    setSyncStatus('جارِ الجلب من الشيت...');
+    try{
+      const res = await fetch(DATA.sheetUrl);
+      const j = await res.json();
+
+      if(!j || !j.data){
+        // الشيت فاضي لسا (أول اتصال) — ارفع بياناتك الحالية لتصير هي النسخة الأساسية
+        await pushToSheet();
+        return false;
+      }
+
+      const remoteScore = richnessScore(j.data);
+      const localScore = richnessScore(DATA);
+      const remoteNewer = (Number(j.data.updatedAt)||0) > (Number(DATA.updatedAt)||0);
+
+      if(remoteScore > localScore){
+        // الشيت فيه بيانات أكثر من الجهاز الحالي (مثلاً بعد تصفير أو جهاز جديد) — احمِها واسحبها دايماً، بغض النظر عن التوقيت
+        const keepUrl = DATA.sheetUrl;
+        DATA = j.data;
+        DATA.sheetUrl = keepUrl;
+        saveRaw(DATA);
+        renderAll();
+        setSyncStatus('تم سحب نسخة من الشيت فيها بيانات أكثر من جهازك، وتم حمايتها: ' + new Date().toLocaleTimeString('ar-EG'));
+        return true;
+      }
+
+      if(remoteNewer && remoteScore >= localScore){
+        const keepUrl = DATA.sheetUrl;
+        DATA = j.data;
+        DATA.sheetUrl = keepUrl;
+        saveRaw(DATA);
+        renderAll();
+        setSyncStatus('تم التحديث من الشيت: ' + new Date().toLocaleTimeString('ar-EG'));
+        return true;
+      }
+
+      if(localScore > remoteScore){
+        // جهازك عنده بيانات أكثر من الشيت — ارفعها فوراً لحمايتها بدل ما تضيع
+        await pushToSheet();
+        setSyncStatus('بيانات جهازك أغنى من الشيت — تم رفعها لحمايتها: ' + new Date().toLocaleTimeString('ar-EG'));
+        return false;
+      }
+
+      setSyncStatus('بياناتك محدّثة أصلاً (آخر فحص ' + new Date().toLocaleTimeString('ar-EG') + ')');
+      return false;
+    }catch(err){
+      setSyncStatus('تعذّر الجلب. تحقق من الرابط والاتصال بالإنترنت.');
+      return false;
+    }
+  }
+
+  async function syncNow(){
+    const updated = await pullFromSheet();
+    if(!updated) await pushToSheet();
+  }
+
+  // مزامنة دورية تلقائية بالخلفية كل ٢٥ ثانية طالما الصفحة مفتوحة، وأيضاً كل ما ترجع لفتح التبويب
+  let periodicSyncTimer = null;
+  function startPeriodicSync(){
+    if(periodicSyncTimer) clearInterval(periodicSyncTimer);
+    if(!DATA.sheetUrl) return;
+    periodicSyncTimer = setInterval(()=>{ if(document.visibilityState==='visible') pullFromSheet(); }, 25000);
+  }
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.visibilityState==='visible' && DATA.sheetUrl) pullFromSheet();
+  });
+
+  // ---------- Nav ----------
+  document.querySelectorAll('nav.bottom .navbtn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('nav.bottom .navbtn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.getElementById('tab-'+btn.getAttribute('data-tab')).classList.add('active');
+      if(btn.getAttribute('data-tab')==='qada') renderQada();
+      if(btn.getAttribute('data-tab')==='grid') renderGrid();
+      if(btn.getAttribute('data-tab')==='stats') renderStats();
+      if(btn.getAttribute('data-tab')==='health') renderHealth();
+      if(btn.getAttribute('data-tab')==='settings') renderSettings();
+    });
+  });
+
+  function renderAll(){
+    viewedDate = todayStr();
+    renderHeader();
+    renderTodayTab();
+    renderQada();
+    renderHealth();
+    renderGrid();
+    renderStats();
+    renderSettings();
+    scheduleReminders();
+  }
+
+  renderAll();
+  if(DATA.sheetUrl){ pullFromSheet(); startPeriodicSync(); }
+})();
+</script>
+</body>
+</html>
